@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="app-version" content="7.5">
+<meta name="app-version" content="8.1">
 <title>天鹅绒房间</title>
 <style>
 /* ===== P3R 设计语言：亮蓝水场 × 黑条 × 青蓝荧光（参照 the-velvet.com p3 频道） =====
@@ -202,6 +202,16 @@ nav button.on::before {
 .pn-x { width:22px; height:22px; line-height:20px; text-align:center; border:1px solid var(--line); background:transparent; color:var(--tx-3); cursor:pointer; font-size:13px; flex:none; }
 .pn-x:hover { color:var(--magenta); border-color:var(--magenta); }
 .pn-empty { font-size:12.5px; color:var(--tx-3); padding:14px 6px; text-align:center; }
+/* v8.0 打卡 */
+.hb-box { border:1px solid var(--line); background:var(--card); padding:8px 10px; margin-bottom:10px; }
+.hb-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:5px 0; font-size:13px; }
+.hb-row .nm { font-weight:700; }
+.hb-row .pg { font-size:11px; color:var(--tx-3); font-variant-numeric:tabular-nums; }
+.hb-row.done .pg { color:var(--gold); font-weight:700; }
+.hb-step { border:1px solid var(--line); background:var(--bar-2); color:var(--cyan); font-size:12px; font-weight:700; padding:3px 10px; cursor:pointer; }
+.hb-step:hover { border-color:var(--cyan); }
+.hb-undo { border:1px solid var(--line); background:transparent; color:var(--tx-3); font-size:11px; padding:3px 7px; cursor:pointer; }
+.hb-undo:hover { color:var(--magenta); border-color:var(--magenta); }
 @media (max-width:640px){
   .pn-item{ flex-wrap:wrap; row-gap:4px; }
   .pn-name{ order:1; flex:1 1 auto; max-width:calc(100% - 58px); white-space:normal; overflow:visible; }
@@ -556,7 +566,7 @@ nav button.on::before {
 .cday .an { position:absolute; top:3px; right:5px; font-size:10px; color:var(--gold); text-shadow:0 0 6px rgba(201,168,106,.6); }
 .cday .tl-dot { position:absolute; bottom:5px; right:6px; width:6px; height:6px; border-radius:50%; background:var(--cyan); box-shadow:0 0 6px var(--cyan); }
 .cday .lu { position:absolute; bottom:4px; left:5px; font-size:9px; line-height:1; color:var(--tx-3); }
-#cvMonth[hidden], #cvGantt[hidden], #cvDay[hidden] { display:none; }
+#cvMonth[hidden], #cvHabit[hidden], #cvDay[hidden] { display:none; }
 /* 纪念日列表 */
 .anrow .aninfo{flex:none;font-size:11px;color:var(--tx-3);letter-spacing:.5px}
 .anrow { display:flex; align-items:center; gap:12px; padding:8px 12px; margin-bottom:6px; border:1px solid var(--line); background:var(--bar-2); clip-path:var(--slant-sm); font-size:13px; }
@@ -794,7 +804,7 @@ nav button.on::before {
     </svg>
     <b id="hDate"></b>
   </span>
-  <span class="ver">v7.5 · 2026-11-08</span>
+  <span class="ver">v8.1 · 2026-11-26</span>
   <span class="spacer"></span>
   <button class="icobtn" id="btnDrawer" title="工具"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>
   <button class="icobtn" id="btnSettings" title="设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -808,7 +818,7 @@ nav button.on::before {
   <div class="cvbar">
     <div class="cvswitch" id="cvSwitch">
       <button data-cv="month" class="on">月视图</button>
-      <button data-cv="gantt">甘特图</button>
+      <button data-cv="habit">打卡</button>
       <button data-cv="day">日视图</button>
     </div>
     <span class="spacer"></span>
@@ -836,18 +846,9 @@ nav button.on::before {
     </div>
   </div>
 
-  <div id="cvGantt" hidden>
-  <div class="calbar">
-    <div class="mnav">
-      <button id="mPrev" title="上月">‹</button>
-      <span class="ym" id="mLabel"></span>
-      <button id="mNext" title="下月">›</button>
-    </div>
-    <span class="spacer"></span>
-    <button class="hbtn" id="btnAdd" style="color:var(--yellow)">＋ 添加</button>
-    <button class="hbtn" id="btnFilter">筛选</button>
-  </div>
-  <div class="gwrap"><div class="gtable" id="gtable"></div></div>
+  <div id="cvHabit" hidden>
+  <div class="calbar"><span class="ym" style="font-weight:900;font-style:italic">单次打卡 · 记录</span><span class="spacer"></span></div>
+  <div id="hbLog"></div>
   </div>
 
   <div id="cvDay" hidden>
@@ -857,8 +858,9 @@ nav button.on::before {
     <button class="mbtn" id="tNext" title="后一天">›</button>
     <span class="spacer"></span>
     <button class="icobtn" id="tRedraw" title="重新抽取今日计划"><svg viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button>
-    <button class="icobtn" id="tMaint" title="管理待办与工具卡"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></button>
+    <button class="icobtn" id="tMaint" title="管理待办 / 打卡 / 工具"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></button>
   </div>
+  <div id="hbCount"></div>
   <input class="tfeel" id="tFeel" maxlength="60" placeholder="今日感受（一天一条，如「又冷又热的」）">
   <div id="tHint"></div>
   <div id="tPlans"></div>
@@ -956,51 +958,8 @@ nav button.on::before {
   <button class="lnav" data-go="pantry"><span class="no">04</span>库存<span class="en">PANTRY</span></button>
 </aside>
 
-<!-- 添加记录 -->
-<div class="ov" id="ovAdd" hidden>
-  <div class="box">
-    <h3>添加记录<span class="en">NEW ENTRY</span></h3>
-    <div class="fg">
-      <label>游戏 / 项目</label>
-      <select id="fGame"></select>
-    </div>
-    <div class="fg" id="fgNewGame" hidden>
-      <label>新名称（会作为新分组加入筛选栏）</label>
-      <input id="fNewGame" placeholder="例如：怪物猎人：荒野">
-    </div>
-    <div class="frow">
-      <div class="fg">
-        <label>类型</label>
-        <select id="fType">
-          <option>活动</option><option>卡池</option><option>发售</option><option>其他</option>
-        </select>
-      </div>
-      <div class="fg">
-        <label>开始日期 *</label>
-        <input id="fStart" type="date">
-      </div>
-      <div class="fg">
-        <label>结束日期</label>
-        <input id="fEnd" type="date">
-      </div>
-    </div>
-    <div class="fg">
-      <label>标题 *</label>
-      <input id="fTitle" placeholder="例如：2.5 周年庆 / 或某个单机的发售日">
-    </div>
-    <div class="bx-actions">
-      <button class="btn" id="btnAddCancel">取消</button>
-      <button class="btn pri" id="btnAddOk">保存</button>
-    </div>
-  </div>
-</div>
-
 <!-- 抽屉 -->
 <div id="dmask" hidden></div>
-<aside id="drawerF">
-  <h4>游戏筛选</h4>
-  <div id="dGames"></div>
-</aside>
 <aside id="drawerT">
   <h4>工具</h4>
   <div id="dlist"></div>
@@ -1069,10 +1028,10 @@ nav button.on::before {
     <div class="set-sec">
       <div class="st">导入数据</div>
       <div class="hint">
-        粘贴旧 data.json / events.json / budget.json 的内容，或选择文件，自动识别。<br>
-        活动按 id 合并：同 id 更新、新 id 追加，<b>不删除任何已有数据</b>；预算整体覆盖本地。
+        粘贴旧 data.json / budget.json 的内容，或选择文件，自动识别。<br>
+        自定义记录按 id 合并；预算整体覆盖本地。
       </div>
-      <textarea id="impTa" class="b-ta" style="min-height:120px" placeholder='{"events":[{"id":"ak-01","game":"明日方舟","type":"活动","title":"…","start":"2026-10-01","end":"2026-10-15"}]}'></textarea>
+      <textarea id="impTa" class="b-ta" style="min-height:120px" placeholder='{"customs":[...],"budget":{...}}'></textarea>
       <div style="margin-top:8px"><input type="file" id="impFile" accept=".json" style="font-size:12px;color:var(--tx-2)"></div>
       <div class="bx-actions" style="margin-top:10px">
         <button class="btn pri" id="impOk">导入</button>
@@ -1124,6 +1083,9 @@ nav button.on::before {
       <label>备注（有关联条目时 = 当日日志，写完自动同步进 md）</label>
       <textarea id="teNote" rows="1" placeholder="做了什么…"></textarea>
     </div>
+    <div class="fg" id="teHabitRow" hidden>
+      <label style="display:flex;gap:8px;align-items:center;cursor:pointer;margin-bottom:0"><input type="checkbox" id="teHabitCk"> 记入单次打卡「<b id="teHabitNm"></b>」</label>
+    </div>
     <div class="fg">
       <label>关联（可选，搜索待办 / 工坊）</label>
       <input id="teLinkQ" placeholder="输入关键词搜索…" autocomplete="off">
@@ -1160,6 +1122,7 @@ nav button.on::before {
     <div class="mtabs">
       <button id="mtTodo" class="on">待办</button>
       <button id="mtDone">已完成</button>
+      <button id="mtHabit">打卡</button>
     </div>
     <div id="mtBody"></div>
     <div class="bx-actions">
@@ -1312,14 +1275,6 @@ nav button.on::before {
 
 <script>
 /* ================= 配置 ================= */
-/* 代表色按游戏图标/主视觉取：方舟=青绿 终末地=黄绿 无期迷途=紫 P5X=红；不准就改 hex */
-var GAMES = [
-  { name:'明日方舟',           color:'#0fb5a3' },
-  { name:'明日方舟：终末地',   color:'#97bd10' },
-  { name:'无期迷途',           color:'#7048e8' },
-  { name:'女神异闻录：夜幕魅影', color:'#e60012' },
-  { name:'自定义',             color:'#868e96' }
-];
 /* v5.4：代码内置工具已下放为可管理数据——BUILTIN_TOOLS 只是首次迁移的源，不再直接上抽屉 */
 var BUILTIN_TOOLS = [
   { name:'彩墨管理', ver:'2.3', desc:'彩墨 / 钢笔 / 纸张 / 本子', url:'./gilt-ink/', cat:'日常',
@@ -1333,44 +1288,19 @@ var BUILTIN_TOOLS = [
 ];
 /* 图标约定：一段 <svg viewBox="0 0 24 24"> 线性图标代码，只放 path/circle 等元素，颜色粗细由卡片样式统一施加 */
 var TOOL_ICON_DEFAULT = '<svg viewBox="0 0 24 24"><path d="M12 2l2.4 5.9 6.3.5-4.8 4.1 1.5 6.2L12 15.8 6.6 18.7l1.5-6.2-4.8-4.1 6.3-.5z"/></svg>';
-/* 预置数据：格式示例，可改可删（v6.3 起活动真身在 calendar.json 的 events 字段） */
-var BASE_EVENTS = [
-  { id:'demo-1', game:'明日方舟', type:'签到', title:'示例：旬旬签到（可删）', start:'2026-09-01', end:'2026-09-07' },
-  { id:'demo-2', game:'自定义',   type:'发售', title:'示例：某单机发售日（可删）', start:'2026-10-01', end:'' }
-];
 var LS_DONE = 'cal_done_v1', LS_CUSTOM = 'cal_custom_v1';
 var DW = 26; // 每日宽度 px
 
 /* ================= 状态 ================= */
 var cur = new Date(); cur.setDate(1);
-var filter = '全部';
-var doneMap = {}, customs = [], monitored = [], imported = [], hiddenMap = {};
+var doneMap = {}, customs = [], hiddenMap = {};
 /* v6.7：改由 boot() 从 IndexedDB 统一装载 */
 /* v6.7：改由 boot() 从 IndexedDB 统一装载 */
 /* v6.7：改由 boot() 从 IndexedDB 统一装载 */
 /* v6.7：改由 boot() 从 IndexedDB 统一装载 */
-function persistImported(){ kvSet('cal_import_v1', JSON.stringify(imported)); }
 function persistHidden(){ kvSet('cal_hidden_v1', JSON.stringify(hiddenMap)); }
-/* v6.3：公开 events.json 监控层退役，不再 fetch（旧文件如仍在仓里会被此代码无视；
-     活动真身 = calendar.json 的 events 字段，月更 = 更新该字段）。 */
-
 function persistDone(){ kvSet(LS_DONE, JSON.stringify(doneMap)); }
 function persistCustom(){ kvSet(LS_CUSTOM, JSON.stringify(customs)); }
-function allEvents(){
-  var map = {};
-  monitored.concat(imported).forEach(function(e){ map[e.id] = e; });
-  return BASE_EVENTS.concat(Object.keys(map).map(function(k){ return map[k]; })).concat(customs)
-    .map(function(e){   /* 契约三容忍 ISO datetime：只取日期部分 */
-      if (e.start && e.start.length > 10) e.start = e.start.slice(0, 10);
-      if (e.end && e.end.length > 10) e.end = e.end.slice(0, 10);
-      return e;
-    })
-    .filter(function(e){ return !hiddenMap[e.id]; });
-}
-function gameColor(g){
-  for (var i=0;i<GAMES.length;i++) if (GAMES[i].name===g) return GAMES[i].color;
-  return '#868e96';
-}
 function pad(n){ return (n<10?'0':'')+n; }
 function fmtD(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
 
@@ -1458,172 +1388,13 @@ document.addEventListener('click', function(ev){
 
 /* ================= 月份 ================= */
 function setMonth(y, m){ cur = new Date(y, m, 1); cvRender(); }
-document.getElementById('mPrev').onclick = function(){ setMonth(cur.getFullYear(), cur.getMonth()-1); };
-document.getElementById('mNext').onclick = function(){ setMonth(cur.getFullYear(), cur.getMonth()+1); };
 
-/* ================= 渲染 ================= */
-function render(){
-  var y = cur.getFullYear(), m = cur.getMonth();
-  document.getElementById('mLabel').textContent = y + '年' + (m+1) + '月';
-  var dim = new Date(y, m+1, 0).getDate();
-  var monthStart = fmtD(cur), monthEnd = fmtD(new Date(y, m+1, 0));
-
-  /* 事件裁剪到本月 */
-  var evs = allEvents().filter(function(e){
-    var s = e.start <= monthEnd, en = (e.end || e.start) >= monthStart;
-    return s && en && (filter==='全部' || e.game===filter);
-  });
-
-  /* 分组 */
-  var groups = [];
-  function ensure(g){ for (var i=0;i<groups.length;i++) if(groups[i].name===g) return groups[i];
-    var grp = { name:g, items:[] }; groups.push(grp); return grp; }
-  evs.forEach(function(e){ ensure(e.game).items.push(e); });
-  groups.forEach(function(g){ g.items.sort(function(a,b){ return a.start<b.start?-1:1; }); });
-
-  /* 头部日期行 */
-  var h = '<div class="ghead"><div class="lead"></div><div class="gdays">';
-  var wd = ['日','一','二','三','四','五','六'];
-  for (var d=1; d<=dim; d++){
-    var w = new Date(y, m, d).getDay();
-    h += '<div class="gday' + ((w===0||w===6) ? ' wk':'') + '" title="周'+wd[w]+'">'+d+'</div>';
-  }
-  h += '</div></div>';
-
-  /* 今天金线位置 */
-  var now = new Date();
-  var todayIdx = (now.getFullYear()===y && now.getMonth()===m) ? now.getDate() : 0;
-
-  /* 分组行 */
-  groups.forEach(function(g){
-    var c = gameColor(g.name);
-    h += '<div class="ggroup"><div class="gtitle"><span class="dot" style="background:'+c+';color:'+c+'"></span>'
-       + esc(g.name) + '<span class="cnt">'+ g.items.length +' 项</span></div>';
-    g.items.forEach(function(e){
-      var segS = e.start < monthStart ? monthStart : e.start;
-      var segE = (e.end || e.start) > monthEnd ? monthEnd : (e.end || e.start);
-      var li = new Date(segS).getDate() - 1;
-      var ri = new Date(segE).getDate() - 1;
-      var isDone = !!doneMap[e.id];
-      h += '<div class="grow'+(isDone?' done':'')+'" data-eid="'+e.id+'">'
-        + '<div class="lead"><input type="checkbox" data-eid="'+e.id+'"'+(isDone?' checked':'')+'>'
-        + '<span class="t" title="'+esc(e.title)+'">'+esc(e.title)+'</span>'
-        + '<span class="d">'+fmtShort(e.start)+'~'+fmtShort(e.end||e.start)+'</span>'
-        + '<button class="delx" data-del="'+e.id+'" title="删除">×</button>'
-        + '</div><div class="gtrack">';
-      for (var k=0;k<dim;k++) h += '<div class="cell" style="left:'+(k*DW)+'px;width:'+DW+'px"></div>';
-      if (todayIdx) h += '<div class="todayline" style="left:'+(todayIdx*DW-1)+'px"></div>';
-      h += '<div class="bar" style="left:'+(li*DW+2)+'px;width:'+((ri-li+1)*DW-4)+'px;background:'+c+'22;color:'+c+';border-color:'+c+'55">'
-         + esc(e.type) + ' · ' + esc(e.title) + '</div>';
-      h += '</div></div>';
-    });
-    h += '</div>';
-  });
-
-  if (!groups.length) h += '<div class="empty">本月没有记录，点上方「＋ 添加」</div>';
-  document.getElementById('gtable').innerHTML = h;
-
-  /* 事件绑定 */
-  var rows = document.querySelectorAll('#gtable .grow');
-  for (var i=0;i<rows.length;i++){
-    rows[i].querySelector('input[type=checkbox]').addEventListener('change', function(){
-      doneMap[this.dataset.eid] = this.checked;
-      if (!this.checked) delete doneMap[this.dataset.eid];
-      persistDone(); render();
-    });
-  }
-  var dels = document.querySelectorAll('#gtable .delx');
-  for (var j=0;j<dels.length;j++){
-    dels[j].addEventListener('click', function(ev){
-      ev.stopPropagation();
-      if (!confirm('删除/隐藏这条记录？')) return;
-      var id = this.dataset.del;
-      var isCustom = customs.some(function(x){ return x.id === id; });
-      if (isCustom) {
-        customs = customs.filter(function(x){ return x.id !== id; });
-        persistCustom();
-      } else {
-        hiddenMap[id] = true;
-        persistHidden();
-      }
-      render();
-    });
-  }
-
-  renderDrawer();
-}
 
 function fmtShort(s){ return s ? s.slice(5).replace('-','/') : ''; }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];}); }
 
-/* ================= 抽屉：游戏筛选 + 工具 ================= */
-function renderDrawer(){
-  var names = ['全部'];
-  GAMES.forEach(function(g){ names.push(g.name); });
-  customs.forEach(function(e){ if (names.indexOf(e.game)<0) names.push(e.game); });
-  var h = '';
-  names.forEach(function(n){
-    var c = n==='全部' ? 'var(--tx-3)' : gameColor(n);
-    var cnt = n==='全部' ? allEvents().length
-            : allEvents().filter(function(e){ return e.game===n; }).length;
-    h += '<button class="flt'+(filter===n?' on':'')+'" data-g="'+esc(n)+'">'
-       + '<span class="dot" style="background:'+c+'"></span>'+esc(n)
-       + '<span class="n">'+cnt+'</span></button>';
-  });
-  document.getElementById('dGames').innerHTML = h;
-  var fs = document.querySelectorAll('#dGames .flt');
-  for (var i=0;i<fs.length;i++){
-    fs[i].onclick = function(){ filter = this.dataset.g; render(); toggleF(false); };
-  }
-}
-
-/* ================= 添加记录 ================= */
-var ovAdd = document.getElementById('ovAdd');
-function fillGameSelect(){
-  var sel = document.getElementById('fGame');
-  var h = '';
-  GAMES.forEach(function(g){ h += '<option>'+esc(g.name)+'</option>'; });
-  h += '<option value="__new__">＋ 新游戏 / 项目</option>';
-  sel.innerHTML = h;
-  document.getElementById('fgNewGame').hidden = true;
-}
-fillGameSelect();
-document.getElementById('fGame').addEventListener('change', function(){
-  document.getElementById('fgNewGame').hidden = this.value !== '__new__';
-});
-document.getElementById('btnAdd').onclick = function(){
-  document.getElementById('fTitle').value = '';
-  document.getElementById('fStart').value = fmtD(new Date());
-  document.getElementById('fEnd').value = '';
-  ovAdd.hidden = false;
-};
-document.getElementById('btnAddCancel').onclick = function(){ ovAdd.hidden = true; };
-ovAdd.addEventListener('click', function(e){ if (e.target===ovAdd) ovAdd.hidden = true; });
-document.getElementById('btnAddOk').onclick = function(){
-  var g = document.getElementById('fGame').value;
-  if (g === '__new__'){
-    g = document.getElementById('fNewGame').value.trim();
-    if (!g){ alert('请输入新名称'); return; }
-    if (!GAMES.some(function(x){return x.name===g;})) GAMES.push({name:g, color:'#868e96'});
-  }
-  var title = document.getElementById('fTitle').value.trim();
-  var s = document.getElementById('fStart').value;
-  var en = document.getElementById('fEnd').value;
-  if (!title){ alert('标题必填'); return; }
-  if (!s){ alert('开始日期必填'); return; }
-  if (en && en < s){ alert('结束日期早于开始日期'); return; }
-  customs.push({
-    id: 'c' + Date.now().toString(36),
-    game: g, type: document.getElementById('fType').value,
-    title: title, start: s, end: en, custom: true
-  });
-  persistCustom();
-  ovAdd.hidden = true;
-  render();
-};
-
 /* ================= 工具抽屉 ================= */
-var dF = document.getElementById('drawerF'), dT = document.getElementById('drawerT'), dmask = document.getElementById('dmask');
+var dT = document.getElementById('drawerT'), dmask = document.getElementById('dmask');
 var TOOL_CATS = ['日常', '游戏', '本地'];   /* v5.6 新增「本地」：此类卡片不可跳转，仅陈列（浏览器无法按路径打开本地文件，位置记入选填的「维护站」） */
 function tmCatOf(t){ return (t && t.cat) || '日常'; }
 /* v6.9 轻提示：底部浮一下自动消失 */
@@ -1671,30 +1442,28 @@ function renderTools(){
   });
 }
 renderTools();
-function toggleF(on){ dF.classList.toggle('on', on); if (on) dT.classList.remove('on'); refreshMask(); }
-function toggleT(on){ dT.classList.toggle('on', on); if (on) dF.classList.remove('on'); refreshMask(); }
-function refreshMask(){ dmask.hidden = !(dF.classList.contains('on') || dT.classList.contains('on')); }
-document.getElementById('btnFilter').onclick = function(){ toggleF(!dF.classList.contains('on')); };
+function toggleT(on){ dT.classList.toggle('on', on); refreshMask(); }
+function refreshMask(){ dmask.hidden = !dT.classList.contains('on'); }
 document.getElementById('btnDrawer').onclick = function(){ toggleT(!dT.classList.contains('on')); };
 /* v5.5 抽屉底部双入口 */
 document.getElementById('dtManageTools').onclick = function(){
   toggleT(false); tmResetForm(); tmRender(); tmCollapseAll();   /* v6.9：首次打开三段全折叠 */
   document.getElementById('ovToolMgr').hidden = false;
 };
-dmask.onclick = function(){ toggleF(false); toggleT(false); };
+dmask.onclick = function(){ toggleT(false); };
 /* ================= v5.2 日历三视图 + 纪念日 ================= */
 var calView = 'month';
 function cvSet(v){
   calView = v;
   document.querySelectorAll('#cvSwitch button').forEach(function(b){ b.classList.toggle('on', b.dataset.cv === v); });
   document.getElementById('cvMonth').hidden = v !== 'month';
-  document.getElementById('cvGantt').hidden = v !== 'gantt';
+  document.getElementById('cvHabit').hidden = v !== 'habit';
   document.getElementById('cvDay').hidden = v !== 'day';
   cvRender();
 }
 function cvRender(){
   if (calView === 'month') { cmRender(); anRender(); }
-  else if (calView === 'gantt') { render(); }
+  else if (calView === 'habit') { hbRender(); }
   else { vRenderTime(); }
 }
 document.querySelectorAll('#cvSwitch button').forEach(function(b){
@@ -1790,7 +1559,6 @@ document.getElementById('ympPrev').onclick = function(){ ympY--; ympRender((calV
 document.getElementById('ympNext').onclick = function(){ ympY++; ympRender((calView === 'day' ? tCur : cur).getMonth()); };
 ymPick.addEventListener('click', function(e){ if (e.target === this) this.hidden = true; });
 document.getElementById('cmLabel').onclick = ympOpen;
-document.getElementById('mLabel').onclick = ympOpen;
 document.getElementById('tDateL').onclick = ympOpen;
 
 /* ---------- 月视图 ---------- */
@@ -1799,7 +1567,6 @@ function cmRender(){
   document.getElementById('cmLabel').textContent = y + '年' + (m + 1) + '月';
   var first = new Date(y, m, 1);
   var gridStart = new Date(y, m, 1 - first.getDay());
-  var evs = allEvents();
   var today = fmtD(new Date());
   var h = '';
   '日一二三四五六'.split('').forEach(function(w){ h += '<div class="cwk">' + w + '</div>'; });
@@ -1817,19 +1584,6 @@ function cmRender(){
       return a.m === d.getMonth() + 1 && a.d === d.getDate();
     });
     if (ans.length) h += '<span class="an" title="' + esc(ans.map(function(a){ return a.name; }).join('、')) + '">★' + (ans.length > 1 ? '×' + ans.length : '') + '</span>';
-    var hits = evs.filter(function(e){ return e.start <= ds && ds <= (e.end || e.start); });
-    if (window.matchMedia('(max-width:640px)').matches) {
-      /* v6.0 手机端：不显示活动文字（长标题会把格子撑乱），有活动 = 一条彩色横条划过去 */
-      if (hits.length) {
-        var c0 = gameColor(hits[0].game);
-        h += '<div class="ev" style="background:' + c0 + '33;color:transparent" title="' + esc(hits.map(function(e){ return e.title; }).join('、')) + '"></div>';
-      }
-    } else {
-      hits.forEach(function(e){
-        var c = gameColor(e.game);
-        h += '<div class="ev" style="background:' + c + '33;color:' + c + '">' + esc(e.title) + '</div>';
-      });
-    }
     if (vTl.some(function(e){ return !e.del && e.d === ds; })) h += '<span class="tl-dot" title="当日有时间线记录"></span>';
     h += '</div>';
   }
@@ -2125,18 +1879,6 @@ function doImportText(text){
   var d;
   try { d = JSON.parse(text); } catch(e) { return { ok:false, msg:'JSON 解析失败：' + e.message }; }
   var msgs = [];
-  var evs = Array.isArray(d) ? d : d.events;
-  if (Array.isArray(evs)) {
-    var map = {}, ok = 0, bad = 0;
-    imported.forEach(function(e){ map[e.id] = e; });
-    evs.forEach(function(e){
-      if (e && e.id && e.game && e.type && e.title && e.start) { map[e.id] = e; ok++; }
-      else bad++;
-    });
-    imported = Object.keys(map).map(function(k){ return map[k]; });
-    persistImported();
-    msgs.push('活动合并 ' + ok + ' 条' + (bad ? '，跳过 ' + bad + ' 条无效' : ''));
-  }
   if (Array.isArray(d.customs)) {
     var cmap = {};
     customs.forEach(function(e){ cmap[e.id] = e; });
@@ -2151,7 +1893,7 @@ function doImportText(text){
     var mb = bMigrate(d.budget);
     if (mb) { kvSet('cal_budget_v1', JSON.stringify(mb)); msgs.push('预算已覆盖'); }
   }
-  if (!msgs.length) return { ok:false, msg:'找不到可识别的数据（events / customs / budget）' };
+  if (!msgs.length) return { ok:false, msg:'找不到可识别的数据（customs / budget）' };
   return { ok:true, msg:msgs.join('；') };
 }
 document.getElementById('impOk').onclick = function(){
@@ -2159,7 +1901,7 @@ document.getElementById('impOk').onclick = function(){
   var msg = document.getElementById('impMsg');
   msg.textContent = r.msg;
   msg.className = 'b-msg' + (r.ok ? '' : ' err');
-  if (r.ok) { document.getElementById('impTa').value = ''; render(); }
+  if (r.ok) { document.getElementById('impTa').value = ''; cvRender(); }
 };
 document.getElementById('impFile').addEventListener('change', function(){
   var f = this.files[0];
@@ -2518,23 +2260,119 @@ document.getElementById('pnSave').onclick = function(){
 pnSetMode();
 
 
+/* ================= 打卡（v8.0）：计数型（自定义档位） + 单次型（时段联动） ================= */
+var HABITS_KEY = 'cal_habits_v1';
+var habits = [];
+/* v8.0：改由 boot() 从 IndexedDB 统一装载 */
+function persistHabits(){ kvSet(HABITS_KEY, JSON.stringify(habits)); }
+function hbSum(h, d){ var a = (h.rec && h.rec[d]) || []; return a.reduce(function(s, x){ return s + (x.a || 0); }, 0); }
+/* 日视图计数框：日期行下、今日感受上 */
+function hbRenderDay(){
+  var el = document.getElementById('hbCount');
+  if (!el) return;
+  var d = vDayStr(tCur);
+  var list = habits.filter(function(h){ return h.type === 'count'; });
+  if (!habits.length) {
+    el.innerHTML = '<div class="hb-box"><div class="hb-row"><span class="pg" style="flex:1">还没有打卡项——计数型（如喝水 2000ml）或单次型（如健身课）</span>'
+      + '<button class="hb-step" id="hbGoMaint">＋ 添加打卡项</button></div></div>';
+    document.getElementById('hbGoMaint').onclick = function(){ openMaint('habit'); };
+    return;
+  }
+  if (!list.length) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="hb-box">' + list.map(function(h, i){
+    var sum = hbSum(h, d);
+    var done = h.target > 0 && sum >= h.target;
+    var steps = (h.steps || []).map(function(s, j){
+      return '<button class="hb-step" data-hi="' + i + '" data-si="' + j + '">+' + s + '</button>';
+    }).join('');
+    return '<div class="hb-row' + (done ? ' done' : '') + '"><span class="nm">' + esc(h.name) + '</span>'
+      + '<span class="pg">' + sum + '/' + (h.target || '?') + (h.unit || '') + (done ? ' ✓' : '') + '</span>'
+      + steps
+      + '<button class="hb-undo" data-hu="' + i + '" title="撤销上一次点击">↺</button>'
+      + '</div>';
+  }).join('') + '<div class="hb-row" style="margin-bottom:0"><button class="hb-undo" id="hbGoMaint2">⚙ 打卡项维护</button></div></div>';
+  var gm2 = document.getElementById('hbGoMaint2');
+  if (gm2) gm2.onclick = function(){ openMaint('habit'); };
+  el.querySelectorAll('.hb-step').forEach(function(b){
+    b.onclick = function(){
+      var h = habits[+b.dataset.hi]; if (!h) return;
+      var xpPre = vXpSnap();
+      var d2 = vDayStr(tCur);
+      if (!h.rec) h.rec = {};
+      if (!h.rec[d2]) h.rec[d2] = [];
+      h.rec[d2].push({ a: (h.steps || [])[+b.dataset.si] || 1, ts: Date.now() });
+      persistHabits(); hbRenderDay();
+      vGainXp(h.dim || 'grit', b, xpPre);
+    };
+  });
+  el.querySelectorAll('.hb-undo').forEach(function(b){
+    b.onclick = function(){
+      var h = habits[+b.dataset.hu]; if (!h) return;
+      var d2 = vDayStr(tCur);
+      if (h.rec && h.rec[d2] && h.rec[d2].length) { h.rec[d2].pop(); if (!h.rec[d2].length) delete h.rec[d2]; }
+      persistHabits(); hbRenderDay();
+    };
+  });
+}
+/* 单次型：补录/计时弹窗开关联动 */
+function hbOnceByName(nm){ for (var i = 0; i < habits.length; i++) if (habits[i].type === 'once' && habits[i].name === nm) return habits[i]; return null; }
+function hbSyncToggle(cat){
+  var row = document.getElementById('teHabitRow');
+  if (!row) return;
+  var on = (teMode === 'new' || teMode === 'timer') && !!hbOnceByName(cat);
+  row.hidden = !on;
+  if (on) { document.getElementById('teHabitNm').textContent = cat; document.getElementById('teHabitCk').checked = true; }
+}
+function hbRecordOnce(nm, d, note){
+  var h = hbOnceByName(nm); if (!h) return;
+  var xpPre = vXpSnap();
+  if (!h.rec) h.rec = {};
+  if (!h.rec[d]) h.rec[d] = [];
+  var now = new Date();
+  h.rec[d].push({ t: pad(now.getHours()) + ':' + pad(now.getMinutes()), note: note || '' });
+  persistHabits();
+  vGainXp(h.dim || 'grit', null, xpPre);
+  if (calView === 'habit') hbRender();
+}
+/* 打卡视图（原甘特图位）：日期 / 打卡项 / 本事件第几次 */
+function hbRender(){
+  var el = document.getElementById('hbLog');
+  if (!el) return;
+  var rows = [];
+  habits.forEach(function(h){
+    if (h.type !== 'once') return;
+    Object.keys(h.rec || {}).forEach(function(d){
+      (h.rec[d] || []).forEach(function(r){ rows.push({ d: d, h: h, t: r.t, note: r.note }); });
+    });
+  });
+  var cnt = {};
+  rows.sort(function(a, b){ var x = a.d + ' ' + (a.t || ''), y = b.d + ' ' + (b.t || ''); return x < y ? -1 : (x > y ? 1 : 0); });
+  rows.forEach(function(r){ cnt[r.h.id] = (cnt[r.h.id] || 0) + 1; r.n = cnt[r.h.id]; });
+  rows.reverse();
+  el.innerHTML = rows.slice(0, 200).map(function(r){
+    return '<div class="mrow"><span class="mn">' + r.d + ' ' + (r.t || '') + '</span>'
+      + '<span class="dim">' + esc(r.h.name) + '</span>'
+      + '<span style="font-size:12px;color:var(--gold);font-weight:700">第 ' + r.n + ' 次</span>'
+      + (r.note ? '<span class="dim">' + esc(r.note) + '</span>' : '')
+      + '</div>';
+  }).join('') || '<div class="hint" style="padding:14px 4px">还没有单次打卡记录。在日视图「补录时段」里选同名分类、打开「记入打卡」开关即可。</div>';
+}
+
 function collectSync(){
-  /* v6.3：只打包"用户层"数据（events/customs/done/hidden/anniversaries/pantry/budget），写入 calendar.json。
-     公开 events.json 监控层已退役（2026-10-02 后无人维护，活动真身 = 本文件的 events 字段）。 */
+  /* v8.0：活动日历已删，calendar.json 只装用户层数据 */
   return {
     updatedAt: Date.now(),
-    events: imported.slice(),
     customs: customs,
     done: doneMap,
     hidden: hiddenMap,
     anniversaries: annivs.slice(),
     pantry: pantry.slice(),
+    habits: habits.slice(),
     budget: (function(){ try { return JSON.parse(KV['cal_budget_v1'] || 'null'); } catch(e){ return null; } })()
   };
 }
 function applySync(d){
   if (!d) return;
-  if (Array.isArray(d.events)) { imported = d.events; persistImported(); }
   if (Array.isArray(d.customs)) { customs = d.customs; persistCustom(); }
   if (d.done) { doneMap = d.done; persistDone(); }
   if (d.hidden) { hiddenMap = d.hidden; persistHidden(); }
@@ -2550,16 +2388,16 @@ function applySync(d){
     pantry = d.pantry.filter(function(a){ return a && a.name && (a.days > 0 || a.exp); });
     persistPantry();
   }
-  render(); bRenderWeekStrip();
+  if (Array.isArray(d.habits)) {
+    habits = d.habits.filter(function(a){ return a && a.name && a.type; });
+    persistHabits();
+  }
+  bRenderWeekStrip();
   var pgCal = document.getElementById('page-cal');
   if (pgCal && pgCal.classList.contains('on')) cvRender();
 }
 function mergeSync(local, remote){
   if (!remote) return local;
-  var map = {};
-  local.events.forEach(function(e){ map[e.id] = e; });
-  (remote.events || []).forEach(function(e){ if (e && !map[e.id]) map[e.id] = e; });
-  local.events = Object.keys(map).map(function(k){ return map[k]; });
   var cmap = {};
   local.customs.forEach(function(e){ cmap[e.id] = e; });
   (remote.customs || []).forEach(function(e){ if (e && !cmap[e.id]) cmap[e.id] = e; });
@@ -2574,6 +2412,10 @@ function mergeSync(local, remote){
   (local.pantry || []).forEach(function(a){ if (a && a.id) pmap[a.id] = a; });
   (remote.pantry || []).forEach(function(a){ if (a && a.id && !pmap[a.id]) pmap[a.id] = a; });
   local.pantry = Object.keys(pmap).map(function(k){ return pmap[k]; });
+  var hmap = {};
+  (local.habits || []).forEach(function(a){ if (a && a.id) hmap[a.id] = a; });
+  (remote.habits || []).forEach(function(a){ if (a && a.id && !hmap[a.id]) hmap[a.id] = a; });
+  local.habits = Object.keys(hmap).map(function(k){ return hmap[k]; });
   var rb = remote.budget;
   if (rb && (Array.isArray(rb.bars) || Array.isArray(rb.categories)) && (!local.budget || (rb.updatedAt || 0) > (local.budget.updatedAt || 0))) {
     local.budget = rb;
@@ -2592,7 +2434,6 @@ function ghPull(){
       if (!f || !f.content) { syncLine('远程暂无数据'); return false; }
       var merged = mergeSync(collectSync(), JSON.parse(b64d(f.content)));
       /* 直接写存储与内存（绕开 persist* 的 ghSchedule 包装：打开页面不应触发推送） */
-      lsSet('cal_import_v1', JSON.stringify(merged.events));
       lsSet(LS_CUSTOM, JSON.stringify(merged.customs));
       lsSet(LS_DONE, JSON.stringify(merged.done));
       lsSet('cal_hidden_v1', JSON.stringify(merged.hidden));
@@ -2600,9 +2441,10 @@ function ghPull(){
       if (merged.budget && (Array.isArray(merged.budget.bars) || Array.isArray(merged.budget.categories))) {
         kvSet('cal_budget_v1', JSON.stringify(merged.budget));   /* v6.4：v5.0 起预算形状是 bars，旧过滤只认 categories，轮询/启动拉取时远端预算永不落地（预算页显示旧数据的实锤根因） */
       }
-      imported = merged.events; customs = merged.customs; doneMap = merged.done; hiddenMap = merged.hidden;
+      customs = merged.customs; doneMap = merged.done; hiddenMap = merged.hidden;
       if (Array.isArray(merged.pantry)) pantry = merged.pantry;
-      render(); bRenderWeekStrip();
+      if (Array.isArray(merged.habits)) { habits = merged.habits; kvSet(HABITS_KEY, JSON.stringify(habits)); }
+      bRenderWeekStrip();
       syncLine('已同步 ' + new Date().toLocaleTimeString());
       return true;
     })
@@ -2704,6 +2546,8 @@ var _oldPersistAnniv = persistAnniv;
 persistAnniv = function(){ _oldPersistAnniv(); if (!ghMute) ghSchedule(); };
 var _oldPersistPantry = persistPantry;
 persistPantry = function(){ _oldPersistPantry(); if (!ghMute) ghSchedule(); };
+var _oldPersistHabits = persistHabits;
+persistHabits = function(){ _oldPersistHabits(); if (!ghMute) ghSchedule(); };
 var _oldBSave = bSave;
 bSave = function(){ _oldBSave(); if (!ghMute) ghSchedule(); };
 
@@ -2950,7 +2794,7 @@ function kvDel(k){
     } catch(e){ res(false); }
   });
 }
-var MIG_KEYS = ['cal_done_v1','cal_custom_v1','cal_import_v1','cal_hidden_v1','cal_budget_v1','cal_anniv_v1','cal_pantry_v1',
+var MIG_KEYS = ['cal_done_v1','cal_custom_v1','cal_import_v1','cal_hidden_v1','cal_budget_v1','cal_anniv_v1','cal_pantry_v1','cal_habits_v1',
   'velvet_tl_v1','velvet_feel_v1','velvet_plans_v1','velvet_cats_v1','velvet_catcol_v1','velvet_xpoff_v1',
   'velvet_ach_v1','velvet_achseen_v1','velvet_ranks_v1','velvet_rev_v1','velvet_updated_v1','velvet_md_v1',
   'velvet_timer_v1','velvet_redraw_v1','velvet_ach_init','velvet_tools_v1','velvet_tools_updated_v1'];
@@ -2972,7 +2816,7 @@ function boot(){
   }).then(function(){
     try { doneMap = JSON.parse(KV[LS_DONE] || '{}'); } catch(e){}
     try { customs = JSON.parse(KV[LS_CUSTOM] || '[]'); } catch(e){}
-    try { imported = JSON.parse(KV['cal_import_v1'] || '[]'); } catch(e){}
+    try { habits = JSON.parse(KV[HABITS_KEY] || '[]'); } catch(e){}
     try { hiddenMap = JSON.parse(KV['cal_hidden_v1'] || '{}'); } catch(e){}
     try { annivs = JSON.parse(KV[ANNIV_KEY] || '[]'); } catch(e){}
     try { pantry = JSON.parse(KV[PANTRY_KEY] || '[]'); } catch(e){}
@@ -3142,6 +2986,20 @@ function vComputeXp(){
   vWorkBlocks.forEach(function(b){
     b.logs.forEach(function(l){ total.craft++; if (l.date >= cutoff) m30.craft++; });
   });
+  /* v8.1：打卡 → 五维（默认毅力）。计数型按"达成天数"计（一天一次，防刷），单次型按条数计 */
+  habits.forEach(function(h){
+    var dim = h.dim || 'grit';
+    Object.keys(h.rec || {}).forEach(function(d){
+      var recs = h.rec[d] || [];
+      var n = 0;
+      if (h.type === 'count') {
+        var sum = recs.reduce(function(s, x){ return s + (x.a || 0); }, 0);
+        if (h.target > 0 && sum >= h.target) n = 1;
+      } else n = recs.length;
+      total[dim] += n;
+      if (d >= cutoff) m30[dim] += n;
+    });
+  });
   for (var dk in total) total[dk] = Math.max(0, total[dk] - (vXpOff[dk] || 0));  /* 零点偏移：归零不清日志 */
   return { total:total, m30:m30 };
 }
@@ -3173,7 +3031,7 @@ var ACH = [
   { name:'造物者', cond:'在维护页创建第一个新项目',         text:'从无到有，只需要一次点击。' },
   { name:'心声',   cond:'累计写 30 条当日感受',             text:'三十个日夜的心情，都替你收好了。' },
   { name:'孕育',   cond:'梦境小说下首个任务完成',           text:'第一个故事降生了，记得给它取个好名字。' },
-  { name:'职责',   cond:'工作维度首个任务完成',             text:'该办的事，办到了。' },
+  { name:'律己',   cond:'第一次打卡',                         text:'日拱一卒，从这一次开始。' },
   { name:'传道',   cond:'学识达到 R5',                      text:'肚子里的墨水，开始往外溢了。' },
   { name:'连结',   cond:'首次把时段「转为日志」',           text:'时间和待办，牵起了手。' },
   { name:'征服',   cond:'活力达到 R7',                      text:'心流如战车，一往无前。' },
@@ -3229,7 +3087,7 @@ function vCheckAch(silent){
     un(0, Object.keys(vPlans).length > 0);
     un(2, Object.keys(vFeel).filter(function(k){ return vFeel[k] && vFeel[k].text; }).length >= 30);
     un(3, vTodoCats.some(function(c){ return c.items.some(function(it){ return it.done && vDimOf(c.name, it) === 'express'; }); }));
-    un(4, vTodoCats.some(function(c){ return c.name === '工作' && c.items.some(function(it){ return it.done; }); }));
+    un(4, habits.some(function(h){ return Object.keys(h.rec || {}).length > 0; }));
     un(5, rk.knowledge >= 5);
     un(6, vTl.some(function(e){ return e.lg && !e.del; }));
     un(7, rk.vigor >= 7);
@@ -3503,11 +3361,17 @@ function vPool(){
 function vDoDraw(d, seed){
   var pool = vPool();
   if (!pool.length) return false;
-  var hist = {};
-  Object.keys(vPlans).forEach(function(k){ (vPlans[k].items || []).forEach(function(it){ hist[it.key] = (hist[it.key]||0) + 1; }); });
+  /* v8.0 反重复（网易云式 shuffle）：权重随"距上次被抽中的天数"递增；last_picked 从 vPlans 历史推导，无需给条目挂字段 */
+  var lastPick = {};
+  Object.keys(vPlans).forEach(function(k){ (vPlans[k].items || []).forEach(function(it){ if (!lastPick[it.key] || k > lastPick[it.key]) lastPick[it.key] = k; }); });
+  var todayMs = new Date(vToday()).getTime();
   var rnd = mulberry32(seed), picks = [], pl = pool.slice();
   for (var n = 0; n < 3 && pl.length; n++){
-    var ws = pl.map(function(it){ return (it.uncertain ? 0.3 : 1) / (1 + (hist[it.key]||0)); });
+    var ws = pl.map(function(it){
+      var lp = lastPick[it.key];
+      var days = lp ? Math.max(0, Math.round((todayMs - new Date(lp).getTime()) / 86400000)) : 99;
+      return (it.uncertain ? 0.3 : 1) * (0.5 + 0.25 * Math.min(days, 10));
+    });
     var sum = 0, i;
     for (i=0;i<ws.length;i++) sum += ws[i];
     var x = rnd() * sum;
@@ -3578,6 +3442,7 @@ function vRenderTime(){
   var wd = ['周日','周一','周二','周三','周四','周五','周六'][tCur.getDay()];
   document.getElementById('tDateL').textContent = d;
   document.getElementById('tWday').textContent = wd + (d === vToday() ? ' · 今天' : '');
+  hbRenderDay();
   var feel = vFeel[d];
   var feelEl = document.getElementById('tFeel');
   if (feelEl.value !== (feel && feel.text || '')) feelEl.value = (feel && feel.text) || '';
@@ -3762,6 +3627,7 @@ function vOpenEntry(mode, entry, planIdx){
     teLink = { t:'todo', cat:it.cat, name:it.name };
   }
   vFillCats(cat);
+  hbSyncToggle(cat);
   document.getElementById('teS').value = s;
   document.getElementById('teE').value = e;
   var teNoteEl = document.getElementById('teNote');
@@ -3775,6 +3641,7 @@ function vOpenEntry(mode, entry, planIdx){
   document.getElementById('teOk').textContent = (mode === 'timer') ? '开始' : '保存';
   ov.hidden = false;
 }
+document.getElementById('teCat').addEventListener('change', function(){ hbSyncToggle(this.value); });
 document.getElementById('teNote').addEventListener('input', function(){
   this.style.height = 'auto';
   this.style.height = Math.min(this.scrollHeight, 220) + 'px';
@@ -3859,7 +3726,8 @@ document.getElementById('teOk').onclick = function(){
   var cat = document.getElementById('teCat').value;
   var note = document.getElementById('teNote').value.trim();
   if (teMode === 'timer') {
-    vTimer = { c:cat, note:note, link:teLink, ts:Date.now() };
+    var hbCk0 = !document.getElementById('teHabitRow').hidden && document.getElementById('teHabitCk').checked;
+    vTimer = { c:cat, note:note, link:teLink, ts:Date.now(), habit: hbCk0 ? cat : null };
     kvSet('velvet_timer_v1', JSON.stringify(vTimer));
     vFabTick();
     document.getElementById('ovTEntry').hidden = true;
@@ -3878,6 +3746,8 @@ document.getElementById('teOk').onclick = function(){
   var entry = { id:'e' + Date.now().toString(36) + Math.floor(Math.random()*36).toString(36),
     d:vDayStr(tCur), c:cat, s:s, e:e, note:note, link:teLink, mu:Date.now() };
   vTl.push(entry);
+  var hbCk = !document.getElementById('teHabitRow').hidden && document.getElementById('teHabitCk').checked;
+  if (hbCk && teMode === 'new') hbRecordOnce(cat, entry.d, note);
   if (teMode === 'plan') {
     var d = vDayStr(tCur);
     vPlans[d].items[tePlanIdx].st = 'done';
@@ -3911,6 +3781,7 @@ document.getElementById('tFab').onclick = function(){
   vTl.push({ id:'e' + Date.now().toString(36), d:d, c:vTimer.c,
     s:pad(st.getHours()) + ':' + pad(st.getMinutes()), e:pad(en.getHours()) + ':' + pad(en.getMinutes()),
     note:vTimer.note || '', link:vTimer.link || null, mu:Date.now() });
+  if (vTimer.habit) hbRecordOnce(vTimer.habit, d, vTimer.note);
   vTimer = null;
   kvDel('velvet_timer_v1');
   vSaveAll(); vRenderTime(); vFabTick();
@@ -4180,6 +4051,7 @@ function vRenderMaint(){
   var body = document.getElementById('mtBody');
   document.getElementById('mtTodo').classList.toggle('on', mtTab === 'todo');
   document.getElementById('mtDone').classList.toggle('on', mtTab === 'done');
+  document.getElementById('mtHabit').classList.toggle('on', mtTab === 'habit');
   var dimOpts = DIMS.map(function(d){ return '<option>' + d.name + '</option>'; }).join('');
   var h = '';
   if (mtTab === 'done') {
@@ -4223,6 +4095,93 @@ function vRenderMaint(){
             vFileWrite('todo', vEditUndo(cat, name), function(){ vRenderMaint(); });
         };
       });
+    });
+    return;
+  }
+  if (mtTab === 'habit') {
+    var mtEdit = -1;
+    h += '<div class="panel" style="margin-bottom:12px"><div class="fg" style="margin-bottom:8px"><label>名称</label>'
+      + '<input id="hbName" placeholder="如：喝水 / 健身课"></div>'
+      + '<div class="frow"><div class="fg"><label>类型</label><select id="hbType"><option value="count">每日计数</option><option value="once">单次记录</option></select></div>'
+      + '<div class="fg"><label>目标（计数型）</label><input id="hbTarget" type="number" min="1" placeholder="2000"></div>'
+      + '<div class="fg"><label>单位</label><input id="hbUnit" placeholder="ml"></div></div>'
+      + '<div class="frow"><div class="fg"><label>档位，逗号分隔（计数型）</label><input id="hbSteps" placeholder="500,300,350"></div>'
+      + '<div class="fg"><label>五维归属（经验流向）</label><select id="hbDim">' + DIMS.map(function(d){ return '<option>' + d.name + '</option>'; }).join('') + '</select></div></div>'
+      + '<div class="bx-actions" style="margin-top:4px"><button class="btn pri" id="hbAdd">新增</button></div></div>';
+    habits.forEach(function(hb, i){
+      var cnt = 0;
+      Object.keys(hb.rec || {}).forEach(function(dd){ cnt += hb.rec[dd].length; });
+      h += '<div class="mrow"><span class="mn">' + esc(hb.name) + '</span>'
+        + '<span class="dim">' + (hb.type === 'count' ? ('计数 · 目标 ' + (hb.target || '?') + (hb.unit || '') + ' · 档位 ' + (hb.steps || []).join('/')) : '单次记录') + ' · ' + (DIMS.filter(function(d){ return d.key === (hb.dim || 'grit'); })[0].name) + ' · 已记 ' + cnt + '</span>'
+        + '<button data-hop="edit" data-hi="' + i + '">改</button><button class="del" data-hop="del" data-hi="' + i + '">删</button></div>';
+      Object.keys(hb.rec || {}).sort().reverse().slice(0, 10).forEach(function(dd){
+        h += '<div class="mrow" style="opacity:.72"><span class="mn" style="font-weight:400">' + dd + '</span><span class="dim">' + hb.rec[dd].length + ' 笔</span>'
+          + '<button class="del" data-hrdel="' + i + '|' + dd + '">清</button></div>';
+      });
+    });
+    body.innerHTML = h || '<div class="hint">还没有打卡项。</div>';
+    function hbMtReset(){
+      mtEdit = -1;
+      document.getElementById('hbName').value = '';
+      document.getElementById('hbType').value = 'count';
+      document.getElementById('hbTarget').value = '';
+      document.getElementById('hbUnit').value = '';
+      document.getElementById('hbSteps').value = '';
+      document.getElementById('hbDim').value = '毅力';
+      document.getElementById('hbAdd').textContent = '新增';
+    }
+    document.getElementById('hbAdd').onclick = function(){
+      var name = document.getElementById('hbName').value.trim();
+      var type = document.getElementById('hbType').value;
+      var target = +document.getElementById('hbTarget').value;
+      var unit = document.getElementById('hbUnit').value.trim();
+      var steps = document.getElementById('hbSteps').value.split(/[,，]/).map(function(x){ return parseFloat(x); }).filter(function(x){ return x > 0; });
+      var dimKey = (DIMS.filter(function(d){ return d.name === document.getElementById('hbDim').value; })[0] || { key:'grit' }).key;
+      if (!name) { alert('名称必填'); return; }
+      if (type === 'count') {
+        if (!(target > 0)) { alert('计数型要填目标'); return; }
+        if (!steps.length) { alert('计数型至少填一个档位'); return; }
+      }
+      if (mtEdit >= 0) {
+        var oh = habits[mtEdit];
+        oh.name = name; oh.type = type; oh.dim = dimKey; oh.target = target || undefined; oh.unit = unit || undefined;
+        oh.steps = type === 'count' ? steps : undefined;
+        if (oh.type === 'once') { oh.steps = undefined; oh.target = undefined; }
+      } else {
+        var nh = { id: 'hb' + Date.now().toString(36), name: name, type: type, dim: dimKey, rec: {} };
+        if (type === 'count') { nh.target = target; nh.unit = unit || undefined; nh.steps = steps; }
+        habits.push(nh);
+      }
+      persistHabits(); hbMtReset(); hbRenderDay(); if (calView === 'habit') hbRender(); vRenderMaint();
+    };
+    body.querySelectorAll('[data-hop]').forEach(function(btn){
+      btn.onclick = function(){
+        var i = +btn.dataset.hi, op = btn.dataset.hop;
+        if (op === 'del') {
+          if (!confirm('删除打卡项「' + habits[i].name + '」及其全部记录？')) return;
+          habits.splice(i, 1);
+          persistHabits(); hbRenderDay(); if (calView === 'habit') hbRender(); vRenderMaint();
+        } else {
+          var hb = habits[i]; if (!hb) return;
+          mtEdit = i;
+          document.getElementById('hbName').value = hb.name;
+          document.getElementById('hbType').value = hb.type;
+          document.getElementById('hbTarget').value = hb.target || '';
+          document.getElementById('hbUnit').value = hb.unit || '';
+          document.getElementById('hbSteps').value = (hb.steps || []).join(',');
+          document.getElementById('hbDim').value = DIMS.filter(function(d){ return d.key === (hb.dim || 'grit'); })[0].name;
+          document.getElementById('hbAdd').textContent = '保存修改';
+          document.getElementById('hbName').focus();
+        }
+      };
+    });
+    body.querySelectorAll('[data-hrdel]').forEach(function(btn){
+      btn.onclick = function(){
+        var ps = btn.dataset.hrdel.split('|'), i = +ps[0], dd = ps[1];
+        if (!confirm('清除「' + habits[i].name + '」' + dd + ' 的记录？')) return;
+        delete habits[i].rec[dd];
+        persistHabits(); hbRenderDay(); if (calView === 'habit') hbRender(); vRenderMaint();
+      };
     });
     return;
   }
@@ -4299,6 +4258,7 @@ function vRenderMaint(){
 document.getElementById('tMaint').onclick = function(){ openMaint('todo'); };
 document.getElementById('mtTodo').onclick = function(){ mtTab = 'todo'; vRenderMaint(); };
 document.getElementById('mtDone').onclick = function(){ mtTab = 'done'; vRenderMaint(); };
+document.getElementById('mtHabit').onclick = function(){ mtTab = 'habit'; vRenderMaint(); };
 document.getElementById('mtClose').onclick = function(){ document.getElementById('ovMaint').hidden = true; };
 document.getElementById('ovMaint').addEventListener('click', function(e){ if (e.target === this) this.hidden = true; });
 function tmSecSet(sec, open){
@@ -4466,7 +4426,6 @@ document.getElementById('ghBtnExport').addEventListener('click', function(){
   ghStatus('已导出：' + a.download + '（设置里可看到下载）');
 });
 
-render();
 go('cal');
 });
 </script>
