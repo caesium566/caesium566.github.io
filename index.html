@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="app-version" content="8.3">
+<meta name="app-version" content="8.4">
 <title>天鹅绒房间</title>
 <style>
 /* ===== P3R 设计语言：亮蓝水场 × 黑条 × 青蓝荧光（参照 the-velvet.com p3 频道） =====
@@ -203,13 +203,20 @@ nav button.on::before {
 .pn-x:hover { color:var(--magenta); border-color:var(--magenta); }
 .pn-empty { font-size:12.5px; color:var(--tx-3); padding:14px 6px; text-align:center; }
 /* v8.0 打卡 */
-.hb-box { border:1px solid var(--line); background:var(--card); padding:8px 10px; margin-bottom:10px; }
-.hb-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:5px 0; font-size:13px; }
-.hb-row .nm { font-weight:700; }
+/* 日视图打卡（v8.4：本周纪律式行列表 + 任意数量直输） */
+.hb-box { background:var(--bar-2); border:1px solid var(--line); border-left:3px solid var(--cyan); padding:10px 14px; margin-bottom:10px; clip-path:var(--slant-sm); }
+.hb-head { display:flex; justify-content:space-between; align-items:baseline; font-size:13px; font-weight:900; font-style:italic; letter-spacing:2px; margin-bottom:4px; }
+.hb-head .sub { font-size:11px; font-weight:600; font-style:normal; letter-spacing:0; color:var(--tx-3); }
+.hb-row { display:flex; align-items:center; gap:8px; padding:6px 0; font-size:13px; border-top:1px solid rgba(0,216,255,.12); flex-wrap:wrap; }
+.hb-row .nm, .hb-row b { font-weight:700; color:var(--tx); }
 .hb-row .pg { font-size:11px; color:var(--tx-3); font-variant-numeric:tabular-nums; }
 .hb-row.done .pg { color:var(--gold); font-weight:700; }
-.hb-step { border:1px solid var(--line); background:var(--bar-2); color:var(--cyan); font-size:12px; font-weight:700; padding:3px 10px; cursor:pointer; }
+.hb-step { border:1px solid var(--line); background:var(--bar); color:var(--cyan); font-size:12px; font-weight:700; padding:3px 10px; cursor:pointer; }
 .hb-step:hover { border-color:var(--cyan); }
+.hb-in { width:70px; border:1px solid var(--line); background:var(--bar); color:var(--tx); font-size:12px; padding:3px 8px; }
+.hb-in:focus { outline:none; border-color:var(--cyan); }
+.hb-add { border:1px solid var(--line); background:var(--bar); color:var(--yellow); font-size:12px; font-weight:700; padding:3px 10px; cursor:pointer; }
+.hb-add:hover { border-color:var(--yellow); }
 .hb-undo { border:1px solid var(--line); background:transparent; color:var(--tx-3); font-size:11px; padding:3px 7px; cursor:pointer; }
 .hb-undo:hover { color:var(--magenta); border-color:var(--magenta); }
 @media (max-width:640px){
@@ -804,7 +811,7 @@ nav button.on::before {
     </svg>
     <b id="hDate"></b>
   </span>
-  <span class="ver">v8.3 · 2026-11-26</span>
+  <span class="ver">v8.4 · 2026-12-23</span>
   <span class="spacer"></span>
   <button class="icobtn" id="btnDrawer" title="工具"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>
   <button class="icobtn" id="btnSettings" title="设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -2266,44 +2273,64 @@ var habits = [];
 /* v8.0：改由 boot() 从 IndexedDB 统一装载 */
 function persistHabits(){ kvSet(HABITS_KEY, JSON.stringify(habits)); }
 function hbSum(h, d){ var a = (h.rec && h.rec[d]) || []; return a.reduce(function(s, x){ return s + (x.a || 0); }, 0); }
-/* 日视图计数框：日期行下、今日感受上 */
+function hbLogCount(i, amt, el){
+  var h = habits[i]; if (!h || !(amt > 0)) return;
+  var xpPre = vXpSnap();
+  var d2 = vDayStr(tCur);
+  if (!h.rec) h.rec = {};
+  if (!h.rec[d2]) h.rec[d2] = [];
+  h.rec[d2].push({ a: amt, ts: Date.now() });
+  persistHabits(); hbRenderDay();
+  vGainXp(h.dim || 'grit', el, xpPre);
+}
+/* 日视图计数框：日期行下、今日感受上（v8.4：本周纪律式行 + 未设档位数量直输） */
 function hbRenderDay(){
   var el = document.getElementById('hbCount');
   if (!el) return;
   var d = vDayStr(tCur);
   var list = habits.filter(function(h){ return h.type === 'count'; });
   if (!habits.length) {
-    el.innerHTML = '<div class="hb-box"><div class="hb-row"><span class="pg" style="flex:1">还没有打卡项——计数型（如喝水 2000ml）或单次型（如健身课）</span>'
-      + '<button class="hb-step" id="hbGoMaint">＋ 添加打卡项</button></div></div>';
-    document.getElementById('hbGoMaint').onclick = function(){ openMaint('habit'); };
+    el.innerHTML = '<div class="hb-box"><div class="hb-row" style="border-top:none"><span class="pg" style="flex:1">还没有打卡项——点日视图右上角 🔧，在「打卡」页添加（计数型如喝水 2000ml，单次型如健身课）</span></div></div>';
     return;
   }
   if (!list.length) { el.innerHTML = ''; return; }
-  el.innerHTML = '<div class="hb-box">' + list.map(function(h, i){
-    var sum = hbSum(h, d);
-    var done = h.target > 0 && sum >= h.target;
-    var steps = (h.steps || []).map(function(s, j){
-      return '<button class="hb-step" data-hi="' + i + '" data-si="' + j + '">+' + s + '</button>';
-    }).join('');
-    return '<div class="hb-row' + (done ? ' done' : '') + '"><span class="nm">' + esc(h.name) + '</span>'
-      + '<span class="pg">' + sum + '/' + (h.target || '?') + (h.unit || '') + (done ? ' ✓' : '') + '</span>'
-      + steps
-      + '<button class="hb-undo" data-hu="' + i + '" title="撤销上一次点击">↺</button>'
-      + '</div>';
-  }).join('') + '<div class="hb-row" style="margin-bottom:0"><button class="hb-undo" id="hbGoMaint2">⚙ 打卡项维护</button></div></div>';
-  var gm2 = document.getElementById('hbGoMaint2');
-  if (gm2) gm2.onclick = function(){ openMaint('habit'); };
+  el.innerHTML = '<div class="hb-box"><div class="hb-head"><span>今日打卡</span><span class="sub">' + d + '</span></div>'
+    + list.map(function(h, i){
+      var sum = hbSum(h, d);
+      var done = h.target > 0 && sum >= h.target;
+      var steps = (h.steps || []).map(function(st, j){
+        return '<button class="hb-step" data-hi="' + i + '" data-si="' + j + '">+' + st + '</button>';
+      }).join('');
+      return '<div class="hb-row' + (done ? ' done' : '') + '"' + (i === 0 ? ' style="border-top:none"' : '') + '>'
+        + '<span class="dot ' + (done ? 'g' : 'y') + '"></span>'
+        + '<span style="flex:1;min-width:110px"><b>' + esc(h.name) + '</b> <span class="pg">' + sum + '/' + (h.target || '?') + (h.unit || '') + (done ? ' ✓' : '') + '</span></span>'
+        + steps
+        + '<input class="hb-in" data-hi="' + i + '" type="number" min="0" step="any" placeholder="数量" title="未设档位的数量直接输入，回车或点「记」">'
+        + '<button class="hb-add" data-hi="' + i + '">记</button>'
+        + '<button class="hb-undo" data-hu="' + i + '" title="撤销上一次点击">↺</button>'
+        + '</div>';
+    }).join('') + '</div>';
   el.querySelectorAll('.hb-step').forEach(function(b){
     b.onclick = function(){
       var h = habits[+b.dataset.hi]; if (!h) return;
-      var xpPre = vXpSnap();
-      var d2 = vDayStr(tCur);
-      if (!h.rec) h.rec = {};
-      if (!h.rec[d2]) h.rec[d2] = [];
-      h.rec[d2].push({ a: (h.steps || [])[+b.dataset.si] || 1, ts: Date.now() });
-      persistHabits(); hbRenderDay();
-      vGainXp(h.dim || 'grit', b, xpPre);
+      hbLogCount(+b.dataset.hi, (h.steps || [])[+b.dataset.si] || 1, b);
     };
+  });
+  el.querySelectorAll('.hb-add').forEach(function(b){
+    b.onclick = function(){
+      var inp = b.parentNode.querySelector('.hb-in');
+      var v = parseFloat(inp.value);
+      if (v > 0) hbLogCount(+b.dataset.hi, v, b);
+      else inp.focus();
+    };
+  });
+  el.querySelectorAll('.hb-in').forEach(function(inp){
+    inp.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') {
+        var btn = inp.parentNode.querySelector('.hb-add');
+        if (btn) btn.click();
+      }
+    });
   });
   el.querySelectorAll('.hb-undo').forEach(function(b){
     b.onclick = function(){
