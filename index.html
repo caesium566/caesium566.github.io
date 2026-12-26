@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="app-version" content="8.5">
+<meta name="app-version" content="8.6">
 <title>天鹅绒房间</title>
 <style>
 /* ===== P3R 设计语言：亮蓝水场 × 黑条 × 青蓝荧光（参照 the-velvet.com p3 频道） =====
@@ -211,6 +211,7 @@ nav button.on::before {
 .hb-row .nm, .hb-row b { font-weight:700; color:var(--tx); }
 .hb-row .pg { font-size:11px; color:var(--tx-3); font-variant-numeric:tabular-nums; }
 .hb-row.done .pg { color:var(--gold); font-weight:700; }
+.hb-row .dot.b { background:var(--cyan); box-shadow:0 0 6px rgba(65,199,255,.7); }
 .hb-step { border:1px solid var(--line); background:var(--bar); color:var(--cyan); font-size:12px; font-weight:700; padding:3px 10px; cursor:pointer; }
 .hb-step:hover { border-color:var(--cyan); }
 .hb-in { width:70px; border:1px solid var(--line); background:var(--bar); color:var(--tx); font-size:12px; padding:3px 8px; }
@@ -811,7 +812,7 @@ nav button.on::before {
     </svg>
     <b id="hDate"></b>
   </span>
-  <span class="ver">v8.5 · 2026-12-23</span>
+  <span class="ver">v8.6 · 2026-12-23</span>
   <span class="spacer"></span>
   <button class="icobtn" id="btnDrawer" title="工具"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>
   <button class="icobtn" id="btnSettings" title="设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -2289,12 +2290,19 @@ function hbRenderDay(){
   if (!el) return;
   var d = vDayStr(tCur);
   var list = habits.filter(function(h){ return h.type === 'count'; });
+  var onces = habits.filter(function(h){ return h.type === 'once'; });
   if (!habits.length) {
     el.innerHTML = '<div class="hb-box"><div class="hb-row" style="border-top:none"><span class="pg" style="flex:1">还没有打卡项——点日视图右上角 🔧，在「打卡」页添加（计数型如喝水 2000ml，单次型如健身课）</span></div></div>';
     return;
   }
-  if (!list.length) { el.innerHTML = ''; return; }
   el.innerHTML = '<div class="hb-box"><div class="hb-head"><span>今日打卡</span><span class="sub">' + d + '</span></div>'
+    + onces.map(function(h){
+      var n = (h.rec && h.rec[d]) ? h.rec[d].length : 0;
+      return '<div class="hb-row once"><span class="dot b"></span>'
+        + '<span style="flex:1;min-width:110px"><b>' + esc(h.name) + '</b> <span class="pg">今日 ' + n + ' 次</span></span>'
+        + '<button class="hb-add" data-ho="' + esc(h.name) + '">记一次</button>'
+        + '</div>';
+    }).join('')
     + list.map(function(h, i){
       var sum = hbSum(h, d);
       var done = h.target > 0 && sum >= h.target;
@@ -2331,6 +2339,9 @@ function hbRenderDay(){
         if (btn) btn.click();
       }
     });
+  });
+  el.querySelectorAll('[data-ho]').forEach(function(b){
+    b.onclick = function(){ hbRecordOnce(b.dataset.ho, vDayStr(tCur), ''); hbRenderDay(); };
   });
   el.querySelectorAll('.hb-undo').forEach(function(b){
     b.onclick = function(){
